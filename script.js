@@ -617,50 +617,6 @@ function initReveal() {
   els.forEach((el) => observer.observe(el));
 }
 
-/* Featured Live Site Embed Toggle (Pranny Films) */
-function initLivePreview() {
-  const stage = $("liveStage");
-  const toggleBtn = $("toggleLivePreview");
-  const launchBtn = $("launchLiveBtn");
-  const poster = $("livePoster");
-  const overlay = $("liveOverlay");
-  if (!stage || !toggleBtn) return;
-
-  const LIVE_URL = "https://sunnykumar-boop.github.io/PRANNY-/";
-  let iframeEl = null;
-
-  const setLiveMode = (open) => {
-    if (open) {
-      if (!iframeEl) {
-        iframeEl = document.createElement("iframe");
-        iframeEl.src = LIVE_URL;
-        iframeEl.title = "Pranny Films Live Preview";
-        iframeEl.className = "browser-iframe";
-        iframeEl.loading = "lazy";
-        iframeEl.referrerPolicy = "no-referrer-when-downgrade";
-        stage.appendChild(iframeEl);
-      }
-      stage.classList.add("is-live-open");
-      if (poster) poster.hidden = true;
-      if (overlay) overlay.hidden = true;
-      toggleBtn.textContent = "Close Preview";
-      showToast("Loading Pranny Films live site…");
-    } else {
-      if (iframeEl) {
-        iframeEl.remove();
-        iframeEl = null;
-      }
-      stage.classList.remove("is-live-open");
-      if (poster) poster.hidden = false;
-      if (overlay) overlay.hidden = false;
-      toggleBtn.textContent = "Preview Live Page";
-    }
-  };
-
-  toggleBtn.addEventListener("click", () => setLiveMode(!stage.classList.contains("is-live-open")));
-  if (launchBtn) launchBtn.addEventListener("click", () => setLiveMode(true));
-}
-
 /* Resume PDF Viewer Modal */
 function initResumeModal() {
   const openBtn = $("openResumeBtn");
@@ -841,7 +797,6 @@ document.addEventListener("DOMContentLoaded", () => {
   initMobileMenu();
   initTimecode();
   initPointerEffects();
-  initLivePreview();
   initFilters();
   initModal();
   initResumeModal();
