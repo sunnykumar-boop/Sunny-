@@ -175,6 +175,14 @@
                 <span class="hud-pill"><i class="rec-dot"></i>REC · 24 FPS</span>
                 <span class="hud-tc" id="liveTimecode">00:00:00:00</span>
               </div>
+
+              <button type="button" class="studio-admin-btn" id="openAdminBtn" aria-label="Open Sunny Kumar Admin Login">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                <span>Sunny Kumar</span>
+              </button>
             </div>
           </div>
         </div>
@@ -762,6 +770,158 @@
       <span>Hire</span>
     </a>
   </nav>
+
+  <!-- Admin Login & Dashboard Modal -->
+  <div class="modal-backdrop" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle" hidden>
+    <div class="modal-dialog admin-dialog">
+      <div class="admin-head">
+        <div>
+          <p class="mono">PRIVATE STUDIO PORTAL</p>
+          <h3 id="adminModalTitle">Sunny Kumar — Admin</h3>
+        </div>
+        <div class="admin-head-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="adminLogoutBtn" hidden>Logout</button>
+          <button class="modal-close resume-close-inline" id="adminClose" type="button" aria-label="Close admin panel">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18"></path>
+              <path d="m6 6 12 12"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Login View -->
+      <div class="admin-login-wrap" id="adminLoginView">
+        <p class="admin-intro">Sign in with your Supabase admin account to view contact messages, manage projects, and update your profile.</p>
+        <form id="adminLoginForm" class="contact-form" novalidate>
+          <div class="field">
+            <label for="adminEmail">Admin Email</label>
+            <input id="adminEmail" type="email" placeholder="sunnykumarspns@gmail.com" autocomplete="username" required />
+          </div>
+          <div class="field">
+            <label for="adminPassword">Password</label>
+            <input id="adminPassword" type="password" placeholder="Enter your password" autocomplete="current-password" required />
+          </div>
+          <p class="form-error" id="adminLoginError" role="alert"></p>
+          <button type="submit" class="btn btn-primary btn-lg form-submit" id="adminLoginSubmit">Sign In to Portal</button>
+        </form>
+      </div>
+
+      <!-- Dashboard View -->
+      <div class="admin-dashboard" id="adminDashboardView" hidden>
+        <div class="admin-tabs" role="tablist" aria-label="Admin sections">
+          <button type="button" class="admin-tab active" data-admin-tab="messages">Inbox <span id="adminMsgCount">0</span></button>
+          <button type="button" class="admin-tab" data-admin-tab="projects">Projects</button>
+          <button type="button" class="admin-tab" data-admin-tab="profile">Profile</button>
+        </div>
+
+        <!-- Tab: Inbox -->
+        <div class="admin-pane" data-admin-pane="messages">
+          <div class="admin-pane-head">
+            <span class="mono">CONTACT MESSAGES</span>
+            <button type="button" class="btn btn-ghost btn-sm" id="adminRefreshBtn">Refresh</button>
+          </div>
+          <div id="adminMessagesList" class="admin-list"></div>
+        </div>
+
+        <!-- Tab: Projects -->
+        <div class="admin-pane" data-admin-pane="projects" hidden>
+          <div class="admin-pane-head">
+            <span class="mono">MANAGE PORTFOLIO PROJECTS</span>
+            <button type="button" class="btn btn-primary btn-sm" id="adminToggleNewProj">+ Add Project</button>
+          </div>
+
+          <form id="adminNewProjForm" class="admin-subform" hidden>
+            <div class="form-row">
+              <div class="field">
+                <label for="npTitle">Title</label>
+                <input id="npTitle" type="text" placeholder="Project title" required />
+              </div>
+              <div class="field">
+                <label for="npCategory">Category</label>
+                <select id="npCategory">
+                  <option value="web">Web Dev</option>
+                  <option value="design">Graphic Design</option>
+                  <option value="video">Video Editing</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="npYear">Year</label>
+                <input id="npYear" type="text" value="2026" required />
+              </div>
+              <div class="field">
+                <label for="npImage">Image URL / Path</label>
+                <input id="npImage" type="text" placeholder="assets/work-web-1.jpg" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="npLive">Live URL (optional)</label>
+                <input id="npLive" type="url" placeholder="https://..." />
+              </div>
+              <div class="field">
+                <label for="npTools">Tools (comma separated)</label>
+                <input id="npTools" type="text" placeholder="React, CSS3, Supabase" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="npSummary">Short Summary</label>
+              <input id="npSummary" type="text" placeholder="One-line project description" required />
+            </div>
+            <div class="admin-subform-actions">
+              <button type="submit" class="btn btn-primary btn-sm">Save Project</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="adminCancelNewProj">Cancel</button>
+            </div>
+          </form>
+
+          <div id="adminProjectsList" class="admin-list"></div>
+        </div>
+
+        <!-- Tab: Profile -->
+        <div class="admin-pane" data-admin-pane="profile" hidden>
+          <form id="adminProfileForm" class="contact-form">
+            <div class="form-row">
+              <div class="field">
+                <label for="apName">Name</label>
+                <input id="apName" type="text" required />
+              </div>
+              <div class="field">
+                <label for="apAge">Age</label>
+                <input id="apAge" type="text" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="apEmail">Email</label>
+                <input id="apEmail" type="email" required />
+              </div>
+              <div class="field">
+                <label for="apPhone">Phone</label>
+                <input id="apPhone" type="text" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="apExp">Experience</label>
+                <input id="apExp" type="text" required />
+              </div>
+              <div class="field">
+                <label for="apLocation">Location</label>
+                <input id="apLocation" type="text" required />
+              </div>
+            </div>
+            <div class="field">
+              <label for="apBio">About Bio</label>
+              <textarea id="apBio" rows="3" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm">Save Profile Changes</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>

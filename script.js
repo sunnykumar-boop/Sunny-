@@ -775,6 +775,330 @@ async function syncFromSupabase() {
   }
 }
 
+/* Admin Login & Studio Dashboard (Supabase Auth + RLS) */
+function initAdminPanel() {
+  const openBtn = $("openAdminBtn");
+  const modal = $("adminModal");
+  const closeBtn = $("adminClose");
+  const logoutBtn = $("adminLogoutBtn");
+  const loginView = $("adminLoginView");
+  const dashView = $("adminDashboardView");
+  const loginForm = $("adminLoginForm");
+  const loginError = $("adminLoginError");
+  const refreshBtn = $("adminRefreshBtn");
+  const msgCount = $("adminMsgCount");
+  const msgList = $("adminMessagesList");
+  const projList = $("adminProjectsList");
+  const toggleNewProj = $("adminToggleNewProj");
+  const cancelNewProj = $("adminCancelNewProj");
+  const newProjForm = $("adminNewProjForm");
+  const profileForm = $("adminProfileForm");
+  const tabs = document.querySelectorAll(".admin-tab");
+  const panes = document.querySelectorAll(".admin-pane");
+  if (!openBtn || !modal || !closeBtn) return;
+
+  const sb = window.PortfolioSupabase;
+  let prevFocus = null;
+
+  const showView = (loggedIn) => {
+    loginView.hidden = loggedIn;
+    dashView.hidden = !loggedIn;
+    logoutBtn.hidden = !loggedIn;
+  };
+
+  const renderMessages = (rows) => {
+    const list = Array.isArray(rows) ? rows : [];
+    msgCount.textContent = String(list.filter((m) => m.status === "new").length);
+    if (!list.length) {
+      msgList.innerHTML = `<div class="admin-empty">No messages yet. New contact form briefs will appear here.</div>`;
+      return;
+    }
+    msgList.innerHTML = list
+      .map((m) => {
+        const dateStr = m.created_at ? new Date(m.created_at).toLocaleString() : "";
+        const services = Array.isArray(m.services) && m.services.length ? m.services.join(", ") : "General";
+        const subj = encodeURIComponent(`Re: Portfolio Inquiry (${services})`);
+        return `
+          <div class="admin-item">
+            <div class="admin-item-top">
+              <div>
+                <strong>${escapeHtml(m.name)}</strong>
+                <div class="mono">${escapeHtml(m.email)} · ${escapeHtml(services)}</div>
+              </div>
+              <span class="admin-badge ${m.status === "new" ? "is-new" : ""}">${escapeHtml(m.status)}</span>
+            </div>
+            <p>${escapeHtml(m.message)}</p>
+            <div class="mono">${escapeHtml(dateStr)}</div>
+            <div class="admin-item-actions">
+              ${m.status === "new" ? `<button type="button" class="btn btn-ghost btn-sm" data-msg-read="${m.id}">Mark Read</button>` : ""}
+              <a href="mailto:${escapeHtml(m.email)}?subject=${subj}" class="btn btn-ghost btn-sm">Reply ↗</a>
+              <button type="button" class="btn btn-ghost btn-sm" data-msg-del="${m.id}">Delete</button>
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+  };
+
+  const renderAdminProjects = (rows) => {
+    const list = Array.isArray(rows) ? rows : [];
+    if (!list.length) {
+      projList.innerHTML = `<div class="admin-empty">No projects in database yet.</div>`;
+      return;
+    }
+    projList.innerHTML = list
+      .map(
+        (p) => `
+        <div class="admin-item">
+          <div class="admin-item-top">
+            <div>
+              <strong>${escapeHtml(p.title)}</strong>
+              <div class="mono">${escapeHtml(p.category_label)} · ${escapeHtml(p.year)}</div>
+            </div>
+            <span class="admin-badge ${p.is_published ? "is-pub" : ""}">${p.is_published ? "Published" : "Hidden"}</span>
+          </div>
+          <p>${escapeHtml(p.summary)}</p>
+          <div class="admin-item-actions">
+            <button type="button" class="btn btn-ghost btn-sm" data-proj-toggle="${escapeHtml(p.id)}" data-proj-pub="${p.is_published ? "1" : "0"}">${p.is_published ? "Hide" : "Publish"}</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-proj-del="${escapeHtml(p.id)}">Delete</button>
+          </div>
+        </div>
+      `
+      )
+      .join("");
+  };
+
+  const loadDashboard = async () => {
+    const session = sb?.getSession();
+    if (!session?.access_token) {
+      showView(false);
+      return;
+    }
+    const token = session.access_token;
+    try {
+      const [msgs, projs, profs] = await Promise.all([
+        sb.select("sk_contact_messages", "order=created_at.desc&select=*", token),
+        sb.select("sk_portfolio_projects", "order=sort_order.asc&select=*", token),
+        sb.select("sk_portfolio_profile", "id=eq.1&select=*", token)
+      ]);
+      renderMessages(msgs);
+      renderAdminProjects(projs);
+      const p = profs?.[0];
+      if (p) {
+        $("apName").value = p.name || "";
+        $("apAge").value = p.age || "";
+        $("apEmail").value = p.email || "";
+        $("apPhone").value = p.phone || "";
+        $("apExp").value = p.experience_label || "";
+        $("apLocation").value = p.location || "";
+        $("apBio").value = p.bio || "";
+      }
+      showView(true);
+    } catch (err) {
+      sb.clearSession();
+      showView(false);
+      loginError.textContent = "Session expired or access denied. Please sign in again.";
+      console.warn(err);
+    }
+  };
+
+  const open = () => {
+    prevFocus = document.activeElement;
+    loginError.textContent = "";
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+    if (sb?.getSession()) {
+      loadDashboard();
+    } else {
+      showView(false);
+      $("adminEmail")?.focus();
+    }
+  };
+
+  const close = () => {
+    modal.hidden = true;
+    document.body.style.overflow = "";
+    if (prevFocus && typeof prevFocus.focus === "function") prevFocus.focus();
+  };
+
+  openBtn.addEventListener("click", open);
+  closeBtn.addEventListener("click", close);
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) close();
+  });
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !modal.hidden) close();
+  });
+
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const target = tab.dataset.adminTab;
+      tabs.forEach((t) => t.classList.toggle("active", t === tab));
+      panes.forEach((p) => {
+        p.hidden = p.dataset.adminPane !== target;
+      });
+    });
+  });
+
+  loginForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    loginError.textContent = "";
+    const email = $("adminEmail").value.trim();
+    const password = $("adminPassword").value;
+    if (!email || !password) {
+      loginError.textContent = "Please enter both email and password.";
+      return;
+    }
+    const submitBtn = $("adminLoginSubmit");
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Signing in…";
+    try {
+      await sb.signIn(email, password);
+      $("adminPassword").value = "";
+      showToast("Welcome back, Sunny!");
+      await loadDashboard();
+    } catch (err) {
+      loginError.textContent = err.message || "Sign in failed.";
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Sign In to Portal";
+    }
+  });
+
+  logoutBtn.addEventListener("click", async () => {
+    await sb.signOut();
+    showView(false);
+    showToast("Logged out");
+  });
+
+  refreshBtn.addEventListener("click", async () => {
+    await loadDashboard();
+    showToast("Refreshed");
+  });
+
+  msgList.addEventListener("click", async (e) => {
+    const token = sb?.getSession()?.access_token;
+    if (!token) return;
+    const readId = e.target.closest("[data-msg-read]")?.dataset.msgRead;
+    const delId = e.target.closest("[data-msg-del]")?.dataset.msgDel;
+    try {
+      if (readId) {
+        await sb.update("sk_contact_messages", `id=eq.${encodeURIComponent(readId)}`, { status: "read" }, token);
+        showToast("Marked as read");
+        loadDashboard();
+      } else if (delId) {
+        await sb.remove("sk_contact_messages", `id=eq.${encodeURIComponent(delId)}`, token);
+        showToast("Message deleted");
+        loadDashboard();
+      }
+    } catch (err) {
+      showToast(err.message || "Action failed");
+    }
+  });
+
+  projList.addEventListener("click", async (e) => {
+    const token = sb?.getSession()?.access_token;
+    if (!token) return;
+    const toggleBtn = e.target.closest("[data-proj-toggle]");
+    const delId = e.target.closest("[data-proj-del]")?.dataset.projDel;
+    try {
+      if (toggleBtn) {
+        const id = toggleBtn.dataset.projToggle;
+        const nextPub = toggleBtn.dataset.projPub !== "1";
+        await sb.update("sk_portfolio_projects", `id=eq.${encodeURIComponent(id)}`, { is_published: nextPub }, token);
+        showToast(nextPub ? "Project published" : "Project hidden");
+        await loadDashboard();
+        await syncFromSupabase();
+      } else if (delId) {
+        await sb.remove("sk_portfolio_projects", `id=eq.${encodeURIComponent(delId)}`, token);
+        showToast("Project deleted");
+        await loadDashboard();
+        await syncFromSupabase();
+      }
+    } catch (err) {
+      showToast(err.message || "Action failed");
+    }
+  });
+
+  toggleNewProj.addEventListener("click", () => {
+    newProjForm.hidden = !newProjForm.hidden;
+  });
+  cancelNewProj.addEventListener("click", () => {
+    newProjForm.reset();
+    newProjForm.hidden = true;
+  });
+
+  newProjForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const token = sb?.getSession()?.access_token;
+    if (!token) return;
+    const title = $("npTitle").value.trim();
+    const category = $("npCategory").value;
+    const labelMap = { web: "Web Dev", design: "Graphic Design", video: "Video Editing" };
+    const slug = `${title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "project"}-${Date.now().toString().slice(-4)}`;
+    const tools = $("npTools").value.split(",").map((s) => s.trim()).filter(Boolean);
+    const summary = $("npSummary").value.trim();
+    const liveUrl = $("npLive").value.trim() || null;
+
+    try {
+      await sb.insert(
+        "sk_portfolio_projects",
+        {
+          id: slug,
+          category,
+          category_label: liveUrl ? `${labelMap[category]} · Live` : labelMap[category],
+          title,
+          year: $("npYear").value.trim() || "2026",
+          role: labelMap[category],
+          image_url: $("npImage").value.trim(),
+          live_url: liveUrl,
+          summary,
+          description: summary,
+          deliverables: labelMap[category],
+          tools: tools.length ? tools : [labelMap[category]],
+          sort_order: 10,
+          is_published: true
+        },
+        token
+      );
+      newProjForm.reset();
+      newProjForm.hidden = true;
+      showToast("Project added!");
+      await loadDashboard();
+      await syncFromSupabase();
+    } catch (err) {
+      showToast(err.message || "Failed to add project");
+    }
+  });
+
+  profileForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const token = sb?.getSession()?.access_token;
+    if (!token) return;
+    try {
+      await sb.update(
+        "sk_portfolio_profile",
+        "id=eq.1",
+        {
+          name: $("apName").value.trim(),
+          age: $("apAge").value.trim(),
+          email: $("apEmail").value.trim(),
+          phone: $("apPhone").value.trim(),
+          experience_label: $("apExp").value.trim(),
+          location: $("apLocation").value.trim(),
+          bio: $("apBio").value.trim(),
+          updated_at: new Date().toISOString()
+        },
+        token
+      );
+      showToast("Profile updated!");
+      await syncFromSupabase();
+    } catch (err) {
+      showToast(err.message || "Profile update failed");
+    }
+  });
+}
+
 /* Boot */
 document.addEventListener("DOMContentLoaded", () => {
   initTheme();
@@ -785,6 +1109,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initFilters();
   initModal();
   initResumeModal();
+  initAdminPanel();
   initToolkit();
   initContact();
   initReveal();
