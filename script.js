@@ -203,6 +203,7 @@ function initTheme() {
 /* Header, Scroll Progress & Active Nav */
 function initScrollUI() {
   const navLinks = document.querySelectorAll(".nav-link");
+  const dockLinks = document.querySelectorAll(".dock-link[data-dock]");
   const sections = [...document.querySelectorAll("main section[id]")];
 
   const onScroll = () => {
@@ -218,6 +219,9 @@ function initScrollUI() {
     }
     navLinks.forEach((link) => {
       link.classList.toggle("active", link.getAttribute("href")?.slice(1) === activeId);
+    });
+    dockLinks.forEach((link) => {
+      link.classList.toggle("active", link.dataset.dock === activeId);
     });
   };
 
@@ -684,6 +688,8 @@ function initResumeModal() {
   };
 
   openBtn.addEventListener("click", open);
+  const dockResumeBtn = $("dockResumeBtn");
+  if (dockResumeBtn) dockResumeBtn.addEventListener("click", open);
   closeBtn.addEventListener("click", close);
   modal.addEventListener("click", (e) => {
     if (e.target === modal) close();
