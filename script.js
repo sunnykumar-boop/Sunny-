@@ -19,21 +19,6 @@ const PORTFOLIO_CONFIG = {
 
   projects: [
     {
-      id: "pranny-films",
-      category: "web",
-      categoryLabel: "Web Dev · Live",
-      title: "Pranny Films",
-      year: "2026",
-      role: "Full-Stack Web Developer · UI & Supabase",
-      image: "assets/work-pranny-films.jpg",
-      liveUrl: "https://sunnykumar-boop.github.io/PRANNY-/",
-      repoUrl: "https://github.com/sunnykumar-boop/PRANNY-",
-      summary: "Live studio management & online booking web app with client login, order tracking, INR/USD toggle, and admin portal.",
-      description: "A complete boutique film production house and soundstage booking platform built by Sunny Kumar. Includes public showcase pages, online session booking, INR/USD currency switcher, live order tracker, customer portal, private studio admin dashboard, and Supabase integration.",
-      deliverables: "Live Website, Booking Flow, Order Tracker, Admin Portal",
-      tools: ["HTML5", "CSS3", "JavaScript", "Supabase"]
-    },
-    {
       id: "pulse-commerce",
       category: "web",
       categoryLabel: "Web Dev",
