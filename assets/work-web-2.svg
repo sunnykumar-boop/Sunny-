@@ -1,0 +1,214 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Pulse Dashboard and Store dark mode UI mockup">
+  <defs>
+    <radialGradient id="bgGlow" cx="72%" cy="32%" r="60%">
+      <stop offset="0%" stop-color="#ff5c35" stop-opacity="0.22" />
+      <stop offset="48%" stop-color="#ff5c35" stop-opacity="0.05" />
+      <stop offset="100%" stop-color="#09090b" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="bgBase" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#111115" />
+      <stop offset="55%" stop-color="#0b0b0e" />
+      <stop offset="100%" stop-color="#070709" />
+    </linearGradient>
+    <linearGradient id="frameGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e1e25" />
+      <stop offset="100%" stop-color="#111116" />
+    </linearGradient>
+    <linearGradient id="areaFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ff5c35" stop-opacity="0.42" />
+      <stop offset="100%" stop-color="#ff5c35" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="barAccent" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ff7a57" />
+      <stop offset="100%" stop-color="#ff4d24" />
+    </linearGradient>
+    <linearGradient id="sheen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.07" />
+      <stop offset="35%" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="34" stdDeviation="38" flood-color="#000000" flood-opacity="0.65" />
+    </filter>
+    <filter id="glowOrange" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <clipPath id="screenClip">
+      <rect x="200" y="128" width="1200" height="644" rx="22" />
+    </clipPath>
+  </defs>
+
+  <!-- Studio Background -->
+  <rect width="1600" height="900" fill="url(#bgBase)" />
+  <rect width="1600" height="900" fill="url(#bgGlow)" />
+
+  <!-- Subtle architectural background grid -->
+  <g stroke="#ffffff" stroke-opacity="0.035" stroke-width="1">
+    <line x1="0" y1="225" x2="1600" y2="225" />
+    <line x1="0" y1="450" x2="1600" y2="450" />
+    <line x1="0" y1="675" x2="1600" y2="675" />
+    <line x1="400" y1="0" x2="400" y2="900" />
+    <line x1="800" y1="0" x2="800" y2="900" />
+    <line x1="1200" y1="0" x2="1200" y2="900" />
+  </g>
+
+  <!-- Soft ambient floor reflection -->
+  <ellipse cx="800" cy="818" rx="490" ry="30" fill="#ff5c35" opacity="0.1" />
+
+  <!-- Floating Glass Display Frame -->
+  <g filter="url(#softShadow)">
+    <rect x="190" y="118" width="1220" height="664" rx="28" fill="url(#frameGrad)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.5" />
+  </g>
+
+  <!-- Screen Content -->
+  <g clip-path="url(#screenClip)">
+    <rect x="200" y="128" width="1200" height="644" fill="#0d0d11" />
+
+    <!-- Top Window Bar -->
+    <rect x="200" y="128" width="1200" height="58" fill="#121217" />
+    <line x1="200" y1="186" x2="1400" y2="186" stroke="#ffffff" stroke-opacity="0.07" />
+    <circle cx="236" cy="157" r="6" fill="#ff5c35" />
+    <circle cx="258" cy="157" r="6" fill="#32323c" />
+    <circle cx="280" cy="157" r="6" fill="#32323c" />
+    <!-- Search Pill -->
+    <rect x="610" y="142" width="380" height="30" rx="15" fill="#1a1a22" stroke="#ffffff" stroke-opacity="0.08" />
+    <circle cx="632" cy="157" r="5" fill="none" stroke="#71717a" stroke-width="1.8" />
+    <rect x="646" y="153" width="110" height="7" rx="3.5" fill="#3f3f4a" />
+    <!-- User Pill -->
+    <rect x="1264" y="142" width="106" height="30" rx="15" fill="#1a1a22" stroke="#ffffff" stroke-opacity="0.08" />
+    <circle cx="1282" cy="157" r="9" fill="#ff5c35" />
+    <rect x="1299" y="153" width="54" height="7" rx="3.5" fill="#d4d4d8" opacity="0.7" />
+
+    <!-- Sidebar -->
+    <rect x="200" y="186" width="212" height="586" fill="#101014" />
+    <line x1="412" y1="186" x2="412" y2="772" stroke="#ffffff" stroke-opacity="0.07" />
+
+    <!-- Brand mark in sidebar -->
+    <text x="234" y="232" fill="#f4f4f2" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="22" letter-spacing="-0.5">Pulse<tspan fill="#ff5c35">.</tspan></text>
+
+    <!-- Nav items -->
+    <rect x="222" y="262" width="168" height="40" rx="10" fill="#ff5c35" fill-opacity="0.16" stroke="#ff5c35" stroke-opacity="0.35" />
+    <circle cx="244" cy="282" r="5" fill="#ff5c35" />
+    <text x="262" y="287" fill="#f4f4f2" font-family="system-ui, sans-serif" font-weight="600" font-size="14">Overview</text>
+
+    <g fill="#71717a" font-family="system-ui, sans-serif" font-weight="500" font-size="14">
+      <circle cx="244" cy="332" r="4.5" fill="#3f3f4a" />
+      <text x="262" y="337">Analytics</text>
+
+      <circle cx="244" cy="380" r="4.5" fill="#3f3f4a" />
+      <text x="262" y="385">Orders</text>
+
+      <circle cx="244" cy="428" r="4.5" fill="#3f3f4a" />
+      <text x="262" y="433">Products</text>
+
+      <circle cx="244" cy="476" r="4.5" fill="#3f3f4a" />
+      <text x="262" y="481">Customers</text>
+
+      <circle cx="244" cy="524" r="4.5" fill="#3f3f4a" />
+      <text x="262" y="529">Settings</text>
+    </g>
+
+    <!-- Sidebar Promo Card -->
+    <rect x="222" y="622" width="168" height="122" rx="16" fill="#17171e" stroke="#ffffff" stroke-opacity="0.08" />
+    <rect x="238" y="640" width="46" height="8" rx="4" fill="#ff5c35" />
+    <rect x="238" y="660" width="122" height="9" rx="4.5" fill="#f4f4f2" opacity="0.85" />
+    <rect x="238" y="677" width="96" height="7" rx="3.5" fill="#71717a" opacity="0.7" />
+    <rect x="238" y="704" width="136" height="24" rx="12" fill="#ff5c35" />
+
+    <!-- Main Dashboard Header -->
+    <text x="448" y="236" fill="#f4f4f2" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="24" letter-spacing="-0.6">Store Performance</text>
+    <text x="448" y="259" fill="#71717a" font-family="system-ui, sans-serif" font-size="13">Real-time revenue, traffic &amp; conversion overview</text>
+    <rect x="1224" y="216" width="142" height="34" rx="17" fill="#18181f" stroke="#ffffff" stroke-opacity="0.1" />
+    <text x="1256" y="238" fill="#d4d4d8" font-family="monospace" font-size="12">LAST 30 DAYS</text>
+
+    <!-- KPI Cards Row -->
+    <g>
+      <!-- KPI 1 -->
+      <rect x="448" y="284" width="292" height="114" rx="16" fill="#14141a" stroke="#ffffff" stroke-opacity="0.09" />
+      <text x="472" y="316" fill="#8b8b96" font-family="monospace" font-size="11" letter-spacing="1.2">TOTAL REVENUE</text>
+      <text x="472" y="362" fill="#f4f4f2" font-family="system-ui, sans-serif" font-weight="700" font-size="32" letter-spacing="-1">$48,920</text>
+      <rect x="652" y="340" width="66" height="24" rx="12" fill="#ff5c35" fill-opacity="0.16" />
+      <text x="666" y="356" fill="#ff7a57" font-family="monospace" font-size="11" font-weight="600">+24.8%</text>
+
+      <!-- KPI 2 -->
+      <rect x="760" y="284" width="292" height="114" rx="16" fill="#14141a" stroke="#ffffff" stroke-opacity="0.09" />
+      <text x="784" y="316" fill="#8b8b96" font-family="monospace" font-size="11" letter-spacing="1.2">CONVERSION RATE</text>
+      <text x="784" y="362" fill="#f4f4f2" font-family="system-ui, sans-serif" font-weight="700" font-size="32" letter-spacing="-1">4.62%</text>
+      <rect x="966" y="340" width="64" height="24" rx="12" fill="#22c55e" fill-opacity="0.14" />
+      <text x="980" y="356" fill="#4ade80" font-family="monospace" font-size="11" font-weight="600">+1.4%</text>
+
+      <!-- KPI 3 -->
+      <rect x="1072" y="284" width="294" height="114" rx="16" fill="#14141a" stroke="#ffffff" stroke-opacity="0.09" />
+      <text x="1096" y="316" fill="#8b8b96" font-family="monospace" font-size="11" letter-spacing="1.2">ACTIVE ORDERS</text>
+      <text x="1096" y="362" fill="#f4f4f2" font-family="system-ui, sans-serif" font-weight="700" font-size="32" letter-spacing="-1">1,284</text>
+      <rect x="1280" y="340" width="62" height="24" rx="12" fill="#ffffff" fill-opacity="0.08" />
+      <text x="1296" y="356" fill="#f4f4f2" font-family="monospace" font-size="11">LIVE</text>
+    </g>
+
+    <!-- Main Area Chart Panel -->
+    <rect x="448" y="420" width="582" height="324" rx="18" fill="#14141a" stroke="#ffffff" stroke-opacity="0.09" />
+    <text x="476" y="458" fill="#f4f4f2" font-family="system-ui, sans-serif" font-weight="600" font-size="16">Revenue Trajectory</text>
+    <text x="920" y="458" fill="#ff7a57" font-family="monospace" font-size="12">● Peak $6.4k</text>
+
+    <!-- Horizontal guide lines -->
+    <g stroke="#ffffff" stroke-opacity="0.06" stroke-dasharray="4 6">
+      <line x1="476" y1="510" x2="1002" y2="510" />
+      <line x1="476" y1="566" x2="1002" y2="566" />
+      <line x1="476" y1="622" x2="1002" y2="622" />
+      <line x1="476" y1="678" x2="1002" y2="678" />
+    </g>
+
+    <!-- Area Chart -->
+    <path d="M 476 664 C 522 652, 550 598, 594 606 C 638 614, 672 548, 720 554 C 768 560, 796 518, 848 524 C 900 530, 938 478, 1002 496 L 1002 706 L 476 706 Z" fill="url(#areaFill)" />
+    <path d="M 476 664 C 522 652, 550 598, 594 606 C 638 614, 672 548, 720 554 C 768 560, 796 518, 848 524 C 900 530, 938 478, 1002 496" fill="none" stroke="#ff5c35" stroke-width="3.5" stroke-linecap="round" filter="url(#glowOrange)" />
+    <!-- Secondary white comparison curve -->
+    <path d="M 476 690 C 530 682, 560 648, 608 656 C 656 664, 692 612, 742 618 C 792 624, 838 590, 888 596 C 938 602, 962 562, 1002 574" fill="none" stroke="#f4f4f2" stroke-opacity="0.38" stroke-width="2" stroke-linecap="round" />
+
+    <!-- Highlight Dot -->
+    <line x1="948" y1="496" x2="948" y2="706" stroke="#ff5c35" stroke-opacity="0.35" stroke-dasharray="3 4" />
+    <circle cx="948" cy="493" r="11" fill="#ff5c35" fill-opacity="0.25" />
+    <circle cx="948" cy="493" r="5" fill="#ffffff" stroke="#ff5c35" stroke-width="2.5" />
+
+    <!-- X Axis labels -->
+    <g fill="#6c6c78" font-family="monospace" font-size="11">
+      <text x="476" y="728">W1</text>
+      <text x="580" y="728">W2</text>
+      <text x="684" y="728">W3</text>
+      <text x="788" y="728">W4</text>
+      <text x="892" y="728">W5</text>
+      <text x="982" y="728">W6</text>
+    </g>
+
+    <!-- Right Panel: Top Channels Bar Chart -->
+    <rect x="1052" y="420" width="314" height="324" rx="18" fill="#14141a" stroke="#ffffff" stroke-opacity="0.09" />
+    <text x="1080" y="458" fill="#f4f4f2" font-family="system-ui, sans-serif" font-weight="600" font-size="16">Weekly Orders</text>
+    <text x="1080" y="479" fill="#71717a" font-family="monospace" font-size="11">MON – SUN BREAKDOWN</text>
+
+    <!-- Bars -->
+    <g>
+      <rect x="1082" y="616" width="24" height="86" rx="6" fill="#272730" />
+      <rect x="1120" y="576" width="24" height="126" rx="6" fill="#2f2f3a" />
+      <rect x="1158" y="596" width="24" height="106" rx="6" fill="#272730" />
+      <rect x="1196" y="514" width="24" height="188" rx="6" fill="url(#barAccent)" />
+      <rect x="1234" y="548" width="24" height="154" rx="6" fill="#f4f4f2" opacity="0.82" />
+      <rect x="1272" y="584" width="24" height="118" rx="6" fill="#2f2f3a" />
+      <rect x="1310" y="534" width="24" height="168" rx="6" fill="#ff5c35" opacity="0.6" />
+    </g>
+
+    <g fill="#6c6c78" font-family="monospace" font-size="10.5">
+      <text x="1088" y="724">M</text>
+      <text x="1126" y="724">T</text>
+      <text x="1164" y="724">W</text>
+      <text x="1203" y="724" fill="#ff7a57">T</text>
+      <text x="1241" y="724">F</text>
+      <text x="1279" y="724">S</text>
+      <text x="1317" y="724">S</text>
+    </g>
+
+    <!-- Subtle glass sheen overlay -->
+    <polygon points="200,128 840,128 420,772 200,772" fill="url(#sheen)" pointer-events="none" />
+  </g>
+</svg>

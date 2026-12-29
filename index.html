@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sunny Kumar — Web Developer · Graphic Designer · Video Editor</title>
+  <meta name="description" content="Sunny Kumar — Independent Web Developer, Graphic Designer, and Video Editor. Code. Design. Create." />
+  <meta name="theme-color" content="#09090b" />
+
+  <!-- Editorial Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Inline Monogram Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2309090b' stroke='%23ff5c35' stroke-width='2.5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='24' fill='%23f4f1ea'%3ESK%3C/text%3E%3Ccircle cx='50' cy='46' r='3.5' fill='%23ff5c35'/%3E%3C/svg%3E" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle Ambient Backdrop & Grain -->
+  <div class="backdrop" aria-hidden="true">
+    <div class="glow glow-top"></div>
+    <div class="glow glow-bottom"></div>
+    <div class="grain"></div>
+  </div>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Sunny Kumar Home">
+        <span class="brand-mark brand-photo">
+          <img src="assets/profile-photo.jpg" alt="Sunny Kumar" />
+        </span>
+        <span class="brand-text">
+          <strong>Sunny Kumar</strong>
+          <small>Code · Design · Create</small>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#top" class="nav-link active">Home</a>
+        <a href="#work" class="nav-link">Work</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#process" class="nav-link">Process</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle light and dark theme" title="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <a href="#contact" class="btn btn-primary btn-sm nav-cta">Hire Me</a>
+
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-menu-inner">
+      <div class="mobile-menu-top">
+        <span class="mono">NAVIGATION</span>
+        <span class="status-pill"><i class="live-dot"></i>Open for projects</span>
+      </div>
+      <nav class="mobile-nav" aria-label="Mobile navigation">
+        <a href="#top" class="mobile-link"><span>01</span>Home</a>
+        <a href="#work" class="mobile-link"><span>02</span>Selected Work</a>
+        <a href="#about" class="mobile-link"><span>03</span>About &amp; Toolkit</a>
+        <a href="#process" class="mobile-link"><span>04</span>Process</a>
+        <a href="#contact" class="mobile-link"><span>05</span>Contact</a>
+      </nav>
+      <div class="mobile-menu-bottom">
+        <p class="mono">SUNNY KUMAR — CODE. DESIGN. CREATE.</p>
+        <a href="#contact" class="btn btn-primary">Start a Project</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-meta reveal">
+            <span class="status-pill"><i class="live-dot"></i>Available for freelance &amp; collabs</span>
+            <span class="mono">FOLIO ’26</span>
+          </div>
+
+          <h1 class="hero-title reveal">
+            <span class="hero-eyebrow">Sunny Kumar</span>
+            <span class="hero-headline">
+              Code. <em>Design.</em><br />
+              Create<span class="accent-dot">.</span>
+            </span>
+          </h1>
+
+          <p class="hero-lead reveal">
+            One independent creative studio built around three crafts — I build fast modern websites, design bold editorial visuals, and edit cinematic videos with rhythm and intent.
+          </p>
+
+          <!-- Quick Craft Jump Chips -->
+          <div class="craft-chips reveal" aria-label="Jump to discipline">
+            <button type="button" class="chip" data-jump-filter="web"><i class="chip-index">01</i>Web Developer</button>
+            <button type="button" class="chip" data-jump-filter="design"><i class="chip-index">02</i>Graphic Designer</button>
+            <button type="button" class="chip" data-jump-filter="video"><i class="chip-index">03</i>Video Editor</button>
+          </div>
+
+          <div class="hero-actions reveal">
+            <a href="#work" class="btn btn-primary btn-lg">
+              View Selected Work
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn-ghost btn-lg">Start a Project</a>
+            <button type="button" class="btn btn-ghost btn-lg btn-resume" id="openResumeBtn">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="8" y1="13" x2="16" y2="13"></line>
+                <line x1="8" y1="17" x2="13" y2="17"></line>
+              </svg>
+              View Resume
+            </button>
+          </div>
+
+          <div class="hero-metrics reveal">
+            <div>
+              <strong>03</strong>
+              <span>Core Disciplines</span>
+            </div>
+            <div class="metric-sep" aria-hidden="true"></div>
+            <div>
+              <strong>4K</strong>
+              <span>Cinema &amp; Web Ready</span>
+            </div>
+            <div class="metric-sep" aria-hidden="true"></div>
+            <div>
+              <strong>100%</strong>
+              <span>Custom Crafted</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Editorial Studio Visual Frame -->
+        <div class="hero-visual reveal">
+          <div class="studio-frame" id="heroFrame">
+            <!-- Viewfinder Corner Ticks -->
+            <span class="vf vf-tl" aria-hidden="true"></span>
+            <span class="vf vf-tr" aria-hidden="true"></span>
+            <span class="vf vf-bl" aria-hidden="true"></span>
+            <span class="vf vf-br" aria-hidden="true"></span>
+
+            <div class="studio-media is-portrait">
+              <img src="assets/hero-portrait.jpg" alt="Sunny Kumar — Web Developer, Graphic Designer and Video Editor" />
+              <div class="studio-scrim" aria-hidden="true"></div>
+
+              <div class="studio-hud-top">
+                <span class="hud-pill"><i class="rec-dot"></i>REC · 24 FPS</span>
+                <span class="hud-tc" id="liveTimecode">00:00:00:00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Marquee -->
+    <div class="marquee" aria-label="Core capabilities">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>Web Development</span><i class="sep"></i>
+          <span>Frontend Architecture</span><i class="sep"></i>
+          <span>Brand Identity</span><i class="sep"></i>
+          <span>Poster &amp; Thumbnail Art</span><i class="sep"></i>
+          <span>Cinematic Video Editing</span><i class="sep"></i>
+          <span>Color Grading</span><i class="sep"></i>
+          <span>Motion Graphics</span><i class="sep"></i>
+          <span>UI / UX Systems</span><i class="sep"></i>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <span>Web Development</span><i class="sep"></i>
+          <span>Frontend Architecture</span><i class="sep"></i>
+          <span>Brand Identity</span><i class="sep"></i>
+          <span>Poster &amp; Thumbnail Art</span><i class="sep"></i>
+          <span>Cinematic Video Editing</span><i class="sep"></i>
+          <span>Color Grading</span><i class="sep"></i>
+          <span>Motion Graphics</span><i class="sep"></i>
+          <span>UI / UX Systems</span><i class="sep"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- 01 — Three Disciplines -->
+    <section class="section" id="crafts">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker"><span>01</span>Three Disciplines</p>
+            <h2 class="section-title">Crafted across <em>three</em> mediums.</h2>
+          </div>
+          <p class="section-desc">
+            Every skill carries its own workflow, precision, and visual discipline — brought together so your website, identity, and videos feel unmistakably unified.
+          </p>
+        </div>
+
+        <div class="crafts-grid">
+          <!-- Craft 01: Web Developer -->
+          <article class="card craft-card reveal">
+            <div class="craft-top">
+              <span class="craft-num">01 / CODE</span>
+              <span class="craft-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </span>
+            </div>
+
+            <div class="mini-ui mini-code" aria-hidden="true">
+              <div class="mini-bar">
+                <i class="dot-accent"></i><i></i><i></i>
+                <span>studio.config.js</span>
+              </div>
+              <pre><code><span class="tok-k">export default</span> {
+  <span class="tok-p">name</span>: <span class="tok-s">"Sunny Kumar"</span>,
+  <span class="tok-p">craft</span>: <span class="tok-s">"Web Engineering"</span>,
+  <span class="tok-p">speed</span>: <span class="tok-a">"60fps / sharp UI"</span>
+};<span class="caret"></span></code></pre>
+            </div>
+
+            <h3>Web Developer</h3>
+            <p>Responsive websites, bespoke portfolios, and crisp web apps engineered for speed, accessibility, and fluid interaction.</p>
+            <ul class="craft-list">
+              <li>Business Sites &amp; Portfolios</li>
+              <li>HTML, CSS, JavaScript &amp; React</li>
+              <li>Motion Polish &amp; Performance</li>
+            </ul>
+            <button type="button" class="craft-link" data-jump-filter="web">
+              Explore Web Work <span aria-hidden="true">→</span>
+            </button>
+          </article>
+
+          <!-- Craft 02: Graphic Designer -->
+          <article class="card craft-card reveal">
+            <div class="craft-top">
+              <span class="craft-num">02 / VISUAL</span>
+              <span class="craft-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                  <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                  <circle cx="11" cy="11" r="2"></circle>
+                </svg>
+              </span>
+            </div>
+
+            <div class="mini-ui mini-artboard" aria-hidden="true">
+              <div class="art-canvas">
+                <div class="art-circle"></div>
+                <div class="art-cross"></div>
+                <span class="art-type">Aa</span>
+                <span class="art-tag">GRID · 12 COL</span>
+              </div>
+              <div class="art-swatches">
+                <i style="background:#09090b"></i>
+                <i style="background:#f4f1ea"></i>
+                <i style="background:#ff5c35"></i>
+                <i style="background:#2e2e35"></i>
+              </div>
+            </div>
+
+            <h3>Graphic Designer</h3>
+            <p>Editorial posters, luxury brand identities, packaging systems, and high-converting thumbnails shaped by strong typography.</p>
+            <ul class="craft-list">
+              <li>Logos &amp; Brand Systems</li>
+              <li>Posters &amp; Packaging Mockups</li>
+              <li>Thumbnails &amp; Social Carousels</li>
+            </ul>
+            <button type="button" class="craft-link" data-jump-filter="design">
+              Explore Design Work <span aria-hidden="true">→</span>
+            </button>
+          </article>
+
+          <!-- Craft 03: Video Editor -->
+          <article class="card craft-card reveal">
+            <div class="craft-top">
+              <span class="craft-num">03 / MOTION</span>
+              <span class="craft-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  <path d="m10 9 5 3-5 3V9Z"></path>
+                </svg>
+              </span>
+            </div>
+
+            <div class="mini-ui mini-timeline" aria-hidden="true">
+              <div class="tl-top">
+                <span class="tl-badge"><i class="rec-dot"></i>4K · 24FPS</span>
+                <span class="tl-time">01:14:08:12</span>
+              </div>
+              <div class="tl-body">
+                <div class="tl-playhead"></div>
+                <div class="tl-track">
+                  <span>V1</span>
+                  <div class="clip clip-a"></div>
+                  <div class="clip clip-b"></div>
+                </div>
+                <div class="tl-track">
+                  <span>FX</span>
+                  <div class="clip clip-fx"></div>
+                </div>
+                <div class="tl-track">
+                  <span>A1</span>
+                  <div class="wave">
+                    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <h3>Video Editor</h3>
+            <p>High-retention reels, narrative YouTube edits, beat-synced speed ramps, clean title cards, and filmic color grading.</p>
+            <ul class="craft-list">
+              <li>Reels, Shorts &amp; Promo Films</li>
+              <li>YouTube Story Cuts &amp; Pacing</li>
+              <li>Color Grading &amp; Sound Design</li>
+            </ul>
+            <button type="button" class="craft-link" data-jump-filter="video">
+              Explore Video Edits <span aria-hidden="true">→</span>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 — Selected Work -->
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker"><span>02</span>Selected Work</p>
+            <h2 class="section-title">Featured <em>projects.</em></h2>
+          </div>
+
+          <!-- Filter Tabs -->
+          <div class="filter-bar" role="tablist" aria-label="Filter projects by discipline">
+            <button class="filter-btn active" type="button" role="tab" aria-selected="true" data-filter="all">
+              All <span data-count="all">6</span>
+            </button>
+            <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="web">
+              Web <span data-count="web">2</span>
+            </button>
+            <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="design">
+              Design <span data-count="design">2</span>
+            </button>
+            <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="video">
+              Video <span data-count="video">2</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Featured Live Project Embed Showcase: Pranny Films -->
+        <div class="card live-showcase reveal" id="prannyShowcase">
+          <div class="browser-bar">
+            <div class="browser-dots" aria-hidden="true">
+              <i class="dot-accent"></i><i></i><i></i>
+            </div>
+            <div class="browser-url">
+              <i class="live-dot"></i>
+              <span>sunnykumar-boop.github.io/PRANNY-/</span>
+            </div>
+            <div class="browser-actions">
+              <button type="button" class="btn btn-ghost btn-sm" id="toggleLivePreview">
+                Preview Live Page
+              </button>
+              <a href="https://sunnykumar-boop.github.io/PRANNY-/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                Open Live Site ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="browser-stage" id="liveStage">
+            <img src="assets/work-pranny-films.jpg" alt="Pranny Films — Studio Management and Online Booking System" class="browser-poster" id="livePoster" />
+            <div class="browser-overlay" id="liveOverlay">
+              <div class="browser-meta">
+                <span class="live-pill"><i class="live-dot"></i>LIVE WEB APP · 2026</span>
+                <h3>Pranny Films — Studio &amp; Booking System</h3>
+                <p>Boutique film production house website featuring online session booking, INR/USD currency switcher, client order tracker, private admin portal, and Supabase backend.</p>
+                <div class="browser-cta-row">
+                  <button type="button" class="btn btn-primary btn-sm" id="launchLiveBtn">Load Interactive Preview</button>
+                  <a href="https://github.com/sunnykumar-boop/PRANNY-" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">GitHub Source ↗</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid" aria-live="polite"></div>
+
+        <p class="config-tip reveal">
+          <span class="mono">NOTE</span> Update projects, email, and social URLs inside <code>PORTFOLIO_CONFIG</code> in <code>script.js</code>.
+        </p>
+      </div>
+    </section>
+
+    <!-- 03 — About Me & Experience -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="about-center-head reveal">
+          <h2 class="section-title">About <em>Me</em></h2>
+          <span class="title-underline" aria-hidden="true"></span>
+        </div>
+
+        <div class="about-me-grid reveal">
+          <div class="about-photo-wrap">
+            <div class="about-photo-frame">
+              <img src="assets/hero-portrait.jpg" alt="Sunny Kumar" />
+            </div>
+          </div>
+
+          <div class="about-me-body">
+            <h3>Who am I?</h3>
+            <p class="about-text" id="aboutBio">
+              I'm a passionate Web Developer with over 1 year of experience creating modern web applications. I specialize in JavaScript ecosystems including React, Node.js, and modern CSS frameworks.
+            </p>
+
+            <div class="about-info-grid">
+              <div class="info-item">
+                <span class="info-label">Name:</span>
+                <strong id="aboutName">Sunny Kumar</strong>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Age:</span>
+                <strong id="aboutAge">21</strong>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Email:</span>
+                <a href="mailto:sunnykumarspns@gmail.com" id="aboutEmail">sunnykumarspns@gmail.com</a>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Experience:</span>
+                <strong id="aboutExperience">1+ Years</strong>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Phone:</span>
+                <a href="tel:+919060082170" id="aboutPhone">+91 9060082170</a>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Location:</span>
+                <strong id="aboutLocation">Barauni, Begusarai</strong>
+              </div>
+            </div>
+
+            <div class="about-actions">
+              <a href="assets/resume.pdf" download="Sunny_Kumar_Resume.pdf" class="btn btn-primary" id="aboutDownloadCv">Download CV</a>
+              <a href="#contact" class="btn btn-ghost">Contact Me</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- My Experience Alternating Timeline -->
+        <div class="exp-block">
+          <div class="about-center-head reveal">
+            <h3 class="exp-heading">My <em>Experience</em></h3>
+          </div>
+
+          <div class="exp-timeline" id="expTimeline">
+            <article class="exp-item right reveal">
+              <span class="exp-dot" aria-hidden="true"></span>
+              <div class="card exp-card">
+                <h4>Junior Frontend Developer</h4>
+                <p class="exp-meta">TechCorp Inc. &bull; 2025 - Present</p>
+                <p>Lead a team of developers to build responsive web applications using React and Next.js. Improved performance by 40% through code optimization.</p>
+              </div>
+            </article>
+
+            <article class="exp-item left reveal">
+              <span class="exp-dot" aria-hidden="true"></span>
+              <div class="card exp-card">
+                <h4>Full Stack Developer</h4>
+                <p class="exp-meta">Digital Solutions &bull; 2025</p>
+                <p>Developed full-stack applications with Node.js, Express, and MongoDB. Implemented RESTful APIs and integrated third-party services.</p>
+              </div>
+            </article>
+
+            <article class="exp-item right reveal">
+              <span class="exp-dot" aria-hidden="true"></span>
+              <div class="card exp-card">
+                <h4>Junior Web Developer</h4>
+                <p class="exp-meta">StartUp Ventures &bull; 2023 - 2025</p>
+                <p>Built responsive websites using HTML, CSS, and JavaScript. Collaborated with designers to implement UI/UX improvements.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Interactive Toolkit Tabs -->
+        <div class="card toolkit-card reveal">
+          <div class="toolkit-head">
+            <span class="mono">TOOLKIT BY CRAFT</span>
+            <div class="toolkit-tabs" role="tablist" aria-label="Toolkit category">
+              <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-tool-tab="code">Web</button>
+              <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tool-tab="design">Design</button>
+              <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tool-tab="video">Video</button>
+            </div>
+          </div>
+          <div class="toolkit-grid" id="toolkitGrid" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 — Process -->
+    <section class="section" id="process">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker"><span>04</span>Process</p>
+            <h2 class="section-title">Simple, focused <em>workflow.</em></h2>
+          </div>
+        </div>
+
+        <div class="process-grid">
+          <div class="process-step reveal">
+            <span class="step-num">01</span>
+            <h3>Direction &amp; Brief</h3>
+            <p>We define your goal, references, audience, and tone so every design choice and edit decision serves a clear purpose.</p>
+          </div>
+          <div class="process-step reveal">
+            <span class="step-num">02</span>
+            <h3>Build &amp; Refine</h3>
+            <p>I develop the interface, compose the graphics, or cut the sequence — sharing clean previews for tight, fast revisions.</p>
+          </div>
+          <div class="process-step reveal">
+            <span class="step-num">03</span>
+            <h3>Ship &amp; Deliver</h3>
+            <p>Production-ready code, crisp web/print graphics, or high-bitrate 4K renders delivered organized and ready to launch.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 — Contact -->
+    <section class="section contact-section" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-copy reveal">
+          <p class="kicker"><span>05</span>Contact</p>
+          <h2 class="contact-title">Let’s build something <em>worth remembering.</em></h2>
+          <p class="contact-desc">
+            Have a website, brand visual, or video edit in mind? Share a short brief and let’s put it in motion.
+          </p>
+
+          <div class="card email-card">
+            <div>
+              <span class="mono">DIRECT EMAIL</span>
+              <a href="mailto:sunnykumarspns@gmail.com" class="email-link" id="emailLink">sunnykumarspns@gmail.com</a>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="copyEmailBtn">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span>Copy</span>
+            </button>
+          </div>
+
+          <div class="socials-block">
+            <span class="mono">ELSEWHERE</span>
+            <div class="social-links" id="socialLinks"></div>
+          </div>
+        </div>
+
+        <div class="card form-card reveal">
+          <form id="contactForm" class="contact-form" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label for="senderName">Name</label>
+                <input id="senderName" name="name" type="text" placeholder="Your name" required />
+              </div>
+              <div class="field">
+                <label for="senderEmail">Email</label>
+                <input id="senderEmail" name="email" type="email" placeholder="you@example.com" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="field-label">Disciplines needed</span>
+              <div class="service-pills" role="group" aria-label="Services">
+                <label class="service-pill">
+                  <input type="checkbox" name="service" value="Web Development" data-service-key="web" checked />
+                  <span>Web Development</span>
+                </label>
+                <label class="service-pill">
+                  <input type="checkbox" name="service" value="Graphic Design" data-service-key="design" />
+                  <span>Graphic Design</span>
+                </label>
+                <label class="service-pill">
+                  <input type="checkbox" name="service" value="Video Editing" data-service-key="video" />
+                  <span>Video Editing</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="senderMessage">Project brief</label>
+              <textarea id="senderMessage" name="message" rows="4" placeholder="Tell me what you're building, timeline, or links to references..." required></textarea>
+            </div>
+
+            <p class="form-error" id="formError" role="alert"></p>
+
+            <button type="submit" class="btn btn-primary btn-lg form-submit">
+              Prepare Project Brief
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m22 2-7 20-4-9-9-4Z"></path>
+                <path d="M22 2 11 13"></path>
+              </svg>
+            </button>
+          </form>
+
+          <div class="form-success" id="formSuccess" hidden>
+            <div class="success-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <h3>Brief ready to send</h3>
+            <p id="formSuccessText">Open your email app below with your brief already filled in.</p>
+            <div class="success-actions">
+              <a href="#" class="btn btn-primary" id="mailtoLaunchBtn">Open Email App</a>
+              <button type="button" class="btn btn-ghost" id="resetFormBtn">Send Another</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark sm brand-photo">
+          <img src="assets/profile-photo.jpg" alt="Sunny Kumar" />
+        </span>
+        <span>Sunny Kumar — Code. Design. Create.</span>
+      </div>
+      <p class="footer-copy">© <span id="currentYear">2026</span> Sunny Kumar</p>
+      <a href="#top" class="back-top" aria-label="Back to top">
+        <span>Back to top</span>
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m18 15-6-6-6 6"></path>
+        </svg>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Case Study Modal -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-dialog">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Close project preview">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18"></path>
+          <path d="m6 6 12 12"></path>
+        </svg>
+      </button>
+
+      <div class="modal-media">
+        <img id="modalImage" src="" alt="" />
+        <span class="modal-cat" id="modalCategory"></span>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-head">
+          <div>
+            <p class="mono" id="modalRole"></p>
+            <h3 id="modalTitle"></h3>
+          </div>
+          <span class="mono modal-year" id="modalYear"></span>
+        </div>
+
+        <p class="modal-desc" id="modalDescription"></p>
+
+        <div class="modal-grid">
+          <div>
+            <span class="mono">DELIVERABLES</span>
+            <p id="modalDeliverables"></p>
+          </div>
+          <div>
+            <span class="mono">TOOLS</span>
+            <div class="modal-tools" id="modalTools"></div>
+          </div>
+        </div>
+
+        <div class="modal-foot">
+          <div class="modal-nav">
+            <button type="button" class="btn btn-ghost btn-sm" id="modalPrev">← Prev</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="modalNext">Next →</button>
+          </div>
+          <div class="modal-actions">
+            <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm" id="modalRepoLink" hidden>Source ↗</a>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm" id="modalLiveLink" hidden>Live Site ↗</a>
+            <a href="#contact" class="btn btn-primary btn-sm" id="modalInquire">Start Similar Project</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Resume PDF Viewer Modal -->
+  <div class="modal-backdrop" id="resumeModal" role="dialog" aria-modal="true" aria-labelledby="resumeModalTitle" hidden>
+    <div class="modal-dialog resume-dialog resume-pdf-dialog">
+      <div class="resume-toolbar">
+        <div>
+          <p class="mono">CURRICULUM VITAE · PDF</p>
+          <h3 id="resumeModalTitle">Sunny Kumar — Resume</h3>
+        </div>
+        <div class="resume-toolbar-actions">
+          <a href="assets/resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm" id="resumeOpenTab">Open Full PDF ↗</a>
+          <a href="assets/resume.pdf" download="Sunny_Kumar_Resume.pdf" class="btn btn-primary btn-sm" id="resumePdfDownload">Download PDF</a>
+          <button class="modal-close resume-close-inline" id="resumeClose" type="button" aria-label="Close resume preview">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18"></path>
+              <path d="m6 6 12 12"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="resume-pdf-wrap" id="resumePdfWrap">
+        <object data="assets/resume.pdf#view=FitH" type="application/pdf" class="resume-pdf-frame" aria-label="Sunny Kumar Resume PDF">
+          <div class="resume-pdf-fallback">
+            <p>Inline PDF preview is not supported in this browser.</p>
+            <div class="resume-actions">
+              <a href="assets/resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Open Resume PDF ↗</a>
+              <a href="assets/resume.pdf" download="Sunny_Kumar_Resume.pdf" class="btn btn-ghost btn-sm">Download PDF</a>
+            </div>
+          </div>
+        </object>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="supabase-config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
